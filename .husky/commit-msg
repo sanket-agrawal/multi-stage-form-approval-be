@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+
+# Husky commit-msg hook
+# Validates commit messages using commitlint
+
+echo "📝 Validating commit message..."
+npx commitlint --edit "$1"
+if [ $? -ne 0 ]; then
+  echo "❌ Commit message does not match the required format."
+  echo ""
+  echo "Expected pattern: type: message  or  [type]: message"
+  echo "Allowed types: feat, fix, chore, docs, refactor, test, perf"
+  echo "Examples:"
+  echo '  feat: add auth'
+  echo '  [feat]: login page'
+  echo '  fix: token expiry bug'
+  exit 1
+fi
+echo "✅ Commit message is valid"

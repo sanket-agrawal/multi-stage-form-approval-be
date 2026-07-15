@@ -45,12 +45,12 @@ services:
   # ---------------------------------------------------------------------------
   backend:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
     container_name: form_approval_backend
     restart: unless-stopped
     env_file:
-      - ./backend/.env
+      - ./.env
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER:-formadmin}:${POSTGRES_PASSWORD:-formadmin_secret}@postgres:5432/${POSTGRES_DB:-form_approval}?schema=public
